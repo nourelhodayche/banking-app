@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WalletVision — Plateforme bancaire
 
-## Getting Started
+Application bancaire Full Stack réalisée avec **Next.js**, **TypeScript** et **Tailwind CSS**. Elle permet de connecter ses comptes bancaires, de suivre son solde et ses transactions, et d'envoyer de l'argent entre comptes.
 
-First, run the development server:
+## Fonctionnalités
+
+- Inscription et connexion avec rendu côté serveur (SSR) via **Appwrite**
+- Connexion des comptes bancaires avec **Plaid Link**
+- Tableau de bord : solde total animé, graphique en anneau (**Chart.js**), transactions récentes
+- Page **Mes banques** avec les cartes de chaque compte
+- **Historique des transactions** paginé et classé par catégorie
+- **Virements** entre comptes via **Dwolla**
+- Formulaires validés avec **React Hook Form** et **Zod**
+- Suivi des erreurs avec **Sentry**
+- Mode démo sans services externes (`NEXT_PUBLIC_USE_MOCK_AUTH=true`)
+
+## Technologies
+
+| Domaine | Outils |
+| --- | --- |
+| Frontend | Next.js (App Router), React, TypeScript |
+| Interface | Tailwind CSS, Shadcn UI (Radix UI), lucide-react |
+| Graphiques | Chart.js, react-chartjs-2, react-countup |
+| Backend | Server Actions Next.js, Appwrite (node-appwrite) |
+| Paiement | Plaid, Dwolla, Stripe |
+| Monitoring | Sentry |
+
+## Lancer le projet
+
+Prérequis : Node.js 20 ou plus récent, et des comptes de test Appwrite, Plaid (sandbox) et Dwolla (sandbox).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+L'application s'ouvre sur http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Variables d'environnement
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Crée un fichier `.env.local` à la racine :
 
-## Learn More
+```env
+# Appwrite
+NEXT_PUBLIC_APPWRITE_ENDPOINT=
+NEXT_PUBLIC_APPWRITE_PROJECT=
+NEXT_APPWRITE_KEY=
+APPWRITE_DATABASE_ID=
+APPWRITE_USER_COLLECTION_ID=
+APPWRITE_BANK_COLLECTION_ID=
+APPWRITE_TRANSACTION_COLLECTION_ID=
 
-To learn more about Next.js, take a look at the following resources:
+# Plaid
+PLAID_CLIENT_ID=
+PLAID_SECRET=
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Dwolla
+DWOLLA_KEY=
+DWOLLA_SECRET=
+DWOLLA_ENV=sandbox
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Stripe
+STRIPE_SECRET_KEY=
 
-## Deploy on Vercel
+# Mode démo sans services externes
+NEXT_PUBLIC_USE_MOCK_AUTH=false
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+├── (auth)/sign-in, sign-up        Authentification
+└── (root)/                        Espace connecté
+    ├── page.tsx                   Tableau de bord
+    ├── my-banks/
+    ├── transaction-history/
+    └── payment-transfer/
+components/                        Cartes, tableaux, formulaires, graphiques, ui/ (Shadcn)
+lib/
+├── actions/                       Server Actions (user, bank, transaction, dwolla, stripe)
+├── appwrite.ts, plaid.ts, stripe.ts
+└── mock-auth.ts                   Mode démo
+types/index.d.ts
+```
